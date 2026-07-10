@@ -39,6 +39,32 @@
     </style>
 </head>
 <body>
+<div id="password-gate" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0a0a;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:'Inter',sans-serif;">
+    <div style="text-align:center;max-width:400px;padding:40px;">
+        <h1 style="color:#d4af37;font-size:2rem;margin-bottom:8px;">IPAI</h1>
+        <p style="color:#8a8a8a;margin-bottom:24px;">Enter password to access the Media Kit</p>
+        <input id="gate-input" type="password" placeholder="Password" style="width:100%;padding:12px 16px;border:1px solid #333;border-radius:8px;background:#111;color:#fff;font-size:16px;outline:none;margin-bottom:12px;" onkeypress="if(event.key==='Enter')checkGatePass()">
+        <button onclick="checkGatePass()" style="width:100%;padding:12px;background:#d4af37;color:#0a0a0a;border:none;border-radius:8px;font-weight:600;font-size:16px;cursor:pointer;">Enter</button>
+        <p id="gate-error" style="color:#ff4444;margin-top:12px;display:none;">Incorrect</p>
+    </div>
+</div>
+<script>
+function checkGatePass(){
+    var p=document.getElementById('gate-input').value;
+    if(p==='IPAI'){
+        document.getElementById('password-gate').style.display='none';
+        sessionStorage.setItem('ipai_gate','1');
+    } else {
+        document.getElementById('gate-error').style.display='block';
+    }
+}
+if(sessionStorage.getItem('ipai_gate')==='1'){
+    document.addEventListener('DOMContentLoaded',function(){
+        var g=document.getElementById('password-gate');
+        if(g)g.style.display='none';
+    });
+}
+</script>
     <nav>
         <a href="../index.html"><img src="../logo.jpg" alt="Inception Point AI" class="nav-logo"></a>
         <a href="../index.html" class="back-link">← Back to Media Kit</a>
